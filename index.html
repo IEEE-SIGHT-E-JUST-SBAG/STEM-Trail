@@ -1,1 +1,1203 @@
-<html></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEM-Trail Volume 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a trail of colourful sections, one per phase, all drawn from the SIGHT E-JUST tree logo (blue trunk and circuit roots, copper leaves). */
+:root{
+  --blue:#1b6ca8; --blue-deep:#0f4c81; --navy:#0b2a47;
+  --copper:#c9622f; --copper-soft:#f0a070;
+  --sun:#f6b93b; --teal:#12b5a2; --pink:#ec5b8c; --violet:#7a5cf0; --leaf:#5bbf4a;
+  --ink:#14283d; --ink-soft:#4a5f75; --mist:#eef6fc; --paper:#ffffff;
+  --display:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+  --body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --r:24px; --shadow:0 10px 30px -12px rgba(15,76,129,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.35rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{position:relative;padding:88px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:4px;border-radius:4px;background:currentColor}
+.lede{font-size:1.15rem;color:var(--ink-soft);max-width:62ch;margin-top:16px}
+.head{margin-bottom:44px}
+.reveal{transform:translateY(26px) scale(.985);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{transform:none}
+
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid #dbe8f3}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav.top img{height:40px;width:auto}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{white-space:nowrap;text-decoration:none;font-family:var(--display);font-weight:500;padding:8px 14px;border-radius:99px;color:var(--ink-soft);transition:.2s}
+.links a:hover{background:var(--mist);color:var(--blue)}
+.links a.on{background:var(--blue);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 70px;background:
+  radial-gradient(900px 480px at 85% 20%,rgba(201,98,47,.14),transparent 60%),
+  radial-gradient(700px 500px at 5% 80%,rgba(27,108,168,.16),transparent 60%),var(--mist);overflow:hidden}
+#pulse{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--blue);color:var(--blue-deep);font-family:var(--display);font-weight:600;padding:6px 16px 6px 8px;border-radius:99px;font-size:.95rem}
+.pill b{background:var(--blue);color:#fff;border-radius:99px;padding:2px 10px;font-weight:600}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:700;letter-spacing:-.025em;margin:18px 0 6px;color:var(--navy)}
+.hero h1 .trail{color:var(--copper)}
+.hero h1 .v2{display:inline-block;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:22px;padding:0 .3em;transform:rotate(-3deg);font-size:.62em;vertical-align:.18em;margin-left:.1em;box-shadow:var(--shadow)}
+.hero .tag{font-size:clamp(1.15rem,2.2vw,1.5rem);font-family:var(--display);font-weight:500;color:var(--blue-deep);max-width:30ch}
+.hero .sub{margin-top:16px;color:var(--ink-soft);max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;border-radius:99px;padding:14px 26px;font-family:var(--display);font-weight:600;font-size:1.05rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.main{background:var(--copper);color:#fff;box-shadow:0 8px 0 #96451c}
+.btn.main:active{transform:translateY(4px);box-shadow:0 3px 0 #96451c}
+.btn.alt{background:#fff;color:var(--blue-deep);border:2px solid var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.fact{background:#fff;border-radius:18px;padding:14px 12px;text-align:center;box-shadow:var(--shadow);border-bottom:5px solid var(--c,var(--blue))}
+.fact b{display:block;font-family:var(--display);font-size:1.9rem;color:var(--c,var(--blue));line-height:1}
+.fact span{font-size:.82rem;color:var(--ink-soft);font-weight:700}
+.stage{position:relative;aspect-ratio:1/1;max-width:540px;margin-inline:auto;width:100%}
+.stage svg.tree{width:100%;height:100%;overflow:visible}
+.float{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;color:var(--c);border:3px solid currentColor;animation:bob 5s ease-in-out infinite;animation-delay:var(--d);transition:transform .25s}
+.float:hover{transform:scale(1.18) rotate(12deg)}
+.float svg{width:62%;height:62%}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.leaf{transform-box:fill-box;transform-origin:0 50%;animation:sway 4.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+.root{stroke-dasharray:var(--len);stroke-dashoffset:0;animation:grow 2.4s ease-out both}
+@keyframes grow{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.node{animation:blink 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- impact ---------- */
+.impact{background:#fff}
+.v1grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:start}
+.v1stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{border-radius:var(--r);padding:20px;color:#fff;background:var(--c);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.18)}
+.stat b{font-family:var(--display);font-size:2.8rem;line-height:1;display:block}
+.stat span{font-weight:700;opacity:.95}
+.bars{background:var(--mist);border-radius:var(--r);padding:26px}
+.seg{display:inline-flex;background:#fff;border-radius:99px;padding:4px;border:2px solid #cfe1f0;margin-bottom:22px}
+.seg button{border:0;background:none;border-radius:99px;padding:8px 18px;font-family:var(--display);font-weight:600;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.bar{margin-bottom:22px}
+.bar:last-child{margin-bottom:0}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:6px}
+.bar .lab em{font-style:normal;font-family:var(--display);font-size:1.4rem;color:var(--c)}
+.track{position:relative;height:22px;background:#fff;border-radius:99px;border:2px solid #cfe1f0;overflow:visible}
+.fill{height:100%;border-radius:99px;background:var(--c);width:var(--w);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.tick{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--navy);border-radius:4px;left:var(--t)}
+.tick::after{content:"V2 target";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:800;color:var(--navy);white-space:nowrap}
+.note{font-size:.86rem;color:var(--ink-soft);margin-top:18px}
+
+/* ---------- program ---------- */
+.program{background:linear-gradient(180deg,#fff 0%,var(--mist) 100%)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tab{border:3px solid var(--c);background:#fff;color:var(--c);border-radius:20px;padding:12px 20px;font-family:var(--display);font-weight:600;font-size:1.05rem;transition:.2s;text-align:left}
+.tab small{display:block;font-family:var(--body);font-weight:700;opacity:.8;font-size:.78rem}
+.tab[aria-selected="true"]{background:var(--c);color:#fff;transform:translateY(-3px);box-shadow:var(--shadow)}
+.panel[hidden]{display:none}
+.panel{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(14px) scale(.98)}to{transform:none}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border-top:8px solid var(--c);position:relative}
+.card .n{position:absolute;right:18px;top:12px;font-family:var(--display);font-weight:700;font-size:3.4rem;color:var(--c);opacity:.14;line-height:1}
+.card h3{margin:6px 0 10px;color:var(--c)}
+.card p{color:var(--ink-soft);font-size:.98rem}
+.card ul{margin:10px 0 0;padding-left:20px;color:var(--ink-soft);font-size:.96rem}
+.card li{margin:4px 0}
+.age{display:inline-flex;gap:6px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
+.age>span{font-family:var(--display);font-weight:600;margin-right:6px}
+.age button{border:3px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:6px 18px;font-family:var(--display);font-weight:600}
+.age button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--c);color:#fff;border-radius:99px;padding:4px 14px;font-weight:800;font-size:.85rem}
+
+/* ---------- process ---------- */
+.process{background:var(--navy);color:#fff;overflow:hidden}
+.process h2{color:#fff}
+.process .lede{color:#b9d3ea}
+.process .eyebrow{color:var(--sun)}
+.edp{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.wheel{width:100%;max-width:460px;margin-inline:auto}
+.wheel .dot{cursor:pointer;transition:transform .25s}
+.wheel .dot:hover{transform:scale(1.1)}
+.wheel g.dot{transform-box:fill-box;transform-origin:center}
+.wheel text{font-family:var(--display);font-weight:600;pointer-events:none}
+.edp-panel{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:var(--r);padding:30px;min-height:250px}
+.edp-panel .big{font-family:var(--display);font-size:3.2rem;font-weight:700;color:var(--c);line-height:1}
+.edp-panel h3{font-size:2rem;margin:8px 0 12px}
+.edp-panel p{color:#d3e4f3}
+.edp-panel .kid{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.1);font-weight:700;color:#fff}
+.outcomes{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+
+/* ---------- lab ---------- */
+.lab{background:linear-gradient(180deg,var(--mist),#fff)}
+.labbox{background:#fff;border-radius:32px;box-shadow:0 24px 60px -24px rgba(15,76,129,.45);padding:26px;border:3px solid #cfe1f0}
+.labgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px}
+#scene{width:100%;height:auto;background:linear-gradient(#e8f4ff,#fff);border-radius:20px;border:2px solid #cfe1f0}
+.read{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.readout{font-family:var(--display);font-size:3.4rem;font-weight:700;line-height:1;color:var(--blue)}
+.readout small{font-size:1.2rem;color:var(--ink-soft)}
+.status{font-family:var(--display);font-weight:700;padding:8px 18px;border-radius:99px;color:#fff;background:var(--leaf);transition:.2s}
+.status.alert{background:var(--pink);animation:shake .25s linear infinite}
+@keyframes shake{25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+label.rng{display:block;font-weight:800;margin-top:16px}
+label.rng span{float:right;font-family:var(--display);color:var(--copper)}
+input[type=range]{width:100%;accent-color:var(--copper);height:28px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ctrls button{border:0;border-radius:99px;padding:10px 20px;font-family:var(--display);font-weight:600;background:var(--blue);color:#fff}
+.ctrls button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.ctrls button[aria-pressed="true"]{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+table.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.95rem}
+.tbl th,.tbl td{padding:8px 10px;text-align:left;border-bottom:2px solid var(--mist)}
+.tbl th{font-family:var(--display);color:var(--blue-deep)}
+.tbl td.ok{color:var(--pink);font-weight:800}
+.tbl td.no{color:var(--leaf);font-weight:800}
+.mission{margin-top:12px;font-weight:800;color:var(--blue-deep);min-height:3em}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring .7s ease-out infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:99;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+
+/* ---------- schedule ---------- */
+.schedule{background:#fff}
+.sched{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;background:var(--mist);border-radius:18px;padding:14px 18px;border-left:10px solid var(--c);transition:transform .2s,background .2s}
+.slot:hover{transform:translateX(8px);background:#e1effa}
+.slot time{font-family:var(--display);font-weight:600;color:var(--c);font-size:1.05rem}
+.slot b{display:block}
+.slot span{color:var(--ink-soft);font-size:.93rem}
+.slot .dur{height:6px;border-radius:6px;background:var(--c);margin-top:8px;width:var(--w);opacity:.55;transform-origin:left;animation:dur 1s ease-out both}
+@keyframes dur{from{transform:scaleX(0)}}
+
+/* ---------- timeline ---------- */
+.timeline{background:var(--mist)}
+.gantt{background:#fff;border-radius:var(--r);padding:18px 18px 22px;box-shadow:var(--shadow);margin-bottom:26px;overflow-x:auto}
+.gantt .grid{min-width:720px;display:grid;grid-template-columns:150px repeat(11,1fr);gap:6px 3px;align-items:center}
+.gantt .m{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--ink-soft);text-align:center}
+.gantt .nm{font-family:var(--display);font-weight:600;font-size:.88rem}
+.gbar{border:0;height:26px;border-radius:99px;background:var(--c);grid-column:var(--s)/span var(--n);transition:transform .2s,filter .2s}
+.gbar:hover{transform:scaleY(1.3);filter:brightness(1.1)}
+.scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 26px;scrollbar-width:thin}
+.tcard{flex:0 0 min(380px,86%);min-width:0;scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border-top:10px solid var(--c)}
+.tcard.flash{animation:flash 1s}
+@keyframes flash{30%{transform:translateY(-10px) rotate(-1deg)}}
+.tcard .when{font-family:var(--display);font-weight:600;color:var(--c)}
+.tcard h3{margin:4px 0 14px}
+.tcard ol{list-style:none;margin:0;padding:0;border-left:4px dotted var(--c);margin-left:6px}
+.tcard li{position:relative;padding:0 0 14px 20px;font-size:.95rem;color:var(--ink-soft)}
+.tcard li::before{content:"";position:absolute;left:-10px;top:5px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+.tcard li b{display:block;color:var(--ink);font-family:var(--display);font-weight:600}
+.tcard .out{margin-top:6px;padding:10px 14px;border-radius:14px;background:var(--mist);font-weight:800;font-size:.88rem}
+.arrows{display:flex;gap:10px;justify-content:flex-end;margin-bottom:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:3px solid var(--blue);background:#fff;color:var(--blue);font-size:1.4rem;font-family:var(--display);font-weight:700}
+.arrows button:hover{background:var(--blue);color:#fff}
+
+/* ---------- people & goals ---------- */
+.people{background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff}
+.people h2{color:#fff}
+.people .eyebrow{color:var(--sun)}
+.people .lede{color:#d0e5f6}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.person{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:var(--r);padding:22px;transition:transform .25s}
+.person:hover{transform:translateY(-8px) rotate(-1deg);background:rgba(255,255,255,.2)}
+.person b{font-family:var(--display);font-size:2.6rem;line-height:1;display:block;color:var(--sun)}
+.person span{font-weight:700}
+.person small{display:block;opacity:.85;margin-top:4px}
+.goals{background:#fff}
+.mission-card{background:linear-gradient(135deg,#fff3ea,#fff);border:3px solid var(--copper-soft);border-radius:var(--r);padding:26px 28px;margin-bottom:28px;font-size:1.12rem}
+.mission-card b{color:var(--copper);font-family:var(--display)}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.obj{text-align:left;border:0;background:var(--mist);border-radius:var(--r);padding:20px;position:relative;transition:transform .25s,box-shadow .25s;border-bottom:8px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.obj:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.obj .k{font-family:var(--display);font-weight:600;color:var(--c);font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.obj .t{font-family:var(--display);font-size:2.2rem;font-weight:700;line-height:1;color:var(--c)}
+.obj .d{font-size:.93rem;color:var(--ink-soft)}
+.obj .more{display:none;font-size:.88rem;font-weight:700;border-top:2px dashed var(--c);padding-top:8px;color:var(--ink)}
+.obj[aria-expanded="true"]{background:#fff;box-shadow:var(--shadow)}
+.obj[aria-expanded="true"] .more{display:block}
+.obj .hint{font-size:.78rem;font-weight:800;color:var(--c);margin-top:auto}
+
+/* ---------- evaluation / future ---------- */
+.eval{background:var(--mist)}
+.etabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.etab{border:2px solid var(--blue);background:#fff;color:var(--blue-deep);border-radius:99px;padding:8px 18px;font-family:var(--display);font-weight:600}
+.etab[aria-selected="true"]{background:var(--blue);color:#fff}
+.epanel{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--shadow);border-left:10px solid var(--c);animation:pop .4s}
+.epanel h3{color:var(--c);margin-bottom:10px}
+.epanel p{color:var(--ink-soft);max-width:80ch}
+.future{background:#fff;overflow:hidden}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+.pillar{border-radius:var(--r);padding:22px;background:var(--c);color:#fff;transition:transform .25s}
+.pillar:hover{transform:translateY(-8px) rotate(1deg)}
+.pillar h3{margin-bottom:8px}
+.pillar p{font-size:.95rem;opacity:.95}
+.road{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:36px}
+.road::before{content:"";position:absolute;left:0;right:0;top:18px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--blue) 0 18px,transparent 18px 30px)}
+.stop{position:relative;background:var(--mist);border-radius:20px;padding:20px}
+.stop::before{content:"";position:absolute;top:-30px;left:20px;width:26px;height:26px;border-radius:50%;background:var(--c);border:5px solid #fff;box-shadow:0 0 0 3px var(--c)}
+.stop b{font-family:var(--display);font-size:1.9rem;color:var(--c);display:block}
+.stop p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- gallery ---------- */
+.gallery{background:linear-gradient(180deg,#fff,var(--mist))}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slotpic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;border:0;padding:0;background:var(--c);box-shadow:var(--shadow);transition:transform .3s}
+.slotpic:hover{transform:scale(1.03) rotate(-.8deg)}
+.slotpic svg,.slotpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slotpic .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(11,42,71,.85));color:#fff;text-align:left;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.slotpic .cap small{display:block;font-family:var(--body);font-weight:700;font-size:.78rem;opacity:.85}
+
+/* ---------- partners / footer ---------- */
+.partners{background:#fff;padding:70px 0}
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.part{border:3px solid var(--c);border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.part i{flex:0 0 14px;height:14px;border-radius:50%;background:var(--c);margin-top:7px}
+.part b{font-family:var(--display);font-size:1.1rem;display:block}
+.part span{font-size:.9rem;color:var(--ink-soft)}
+footer{background:var(--navy);color:#cfe1f0;padding:50px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between}
+footer .logos{display:flex;gap:18px;align-items:center;background:#fff;border-radius:20px;padding:10px 18px}
+footer .logos img{height:66px;width:auto}
+footer p{max-width:46ch}
+footer strong{color:#fff;font-family:var(--display);font-size:1.3rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero .wrap,.v1grid,.edp,.labgrid{grid-template-columns:1fr}
+  .cards,.ogrid,.pgrid,.pillars,.road{grid-template-columns:repeat(2,1fr)}
+  .gg,.plist{grid-template-columns:repeat(2,1fr)}
+  .stage{max-width:420px}
+}
+@media (max-width:620px){
+  section{padding:64px 0}
+  .cards,.ogrid,.pgrid,.pillars,.road,.gg,.plist,.two,.v1stats{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .slot{grid-template-columns:1fr;gap:4px}
+  nav.top img{height:32px}
+  .labbox{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- icon library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-gear" viewBox="0 0 48 48"><g transform="translate(24 24)" fill="currentColor"><circle r="13"/><rect x="-4" y="-21" width="8" height="42" rx="2"/><rect x="-4" y="-21" width="8" height="42" rx="2" transform="rotate(45)"/><rect x="-4" y="-21" width="8" height="42" rx="2" transform="rotate(90)"/><rect x="-4" y="-21" width="8" height="42" rx="2" transform="rotate(135)"/><circle r="5.5" fill="#fff"/></g></symbol>
+    <symbol id="i-led" viewBox="0 0 48 48"><path d="M13 29V19a11 11 0 0 1 22 0v10z" fill="currentColor"/><rect x="9" y="29" width="30" height="5" rx="2" fill="currentColor"/><path d="M18 34v10M30 34v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M18 16a7 7 0 0 1 5-4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="currentColor"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="19" y="19" width="10" height="10" rx="2" fill="#fff"/></symbol>
+    <symbol id="i-buzzer" viewBox="0 0 48 48"><circle cx="20" cy="26" r="14" fill="currentColor"/><circle cx="20" cy="26" r="5" fill="#fff"/><path d="M38 14a14 14 0 0 1 0 24M42 8a22 22 0 0 1 0 36" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-block" viewBox="0 0 48 48"><path d="M6 10h12l3 4h6l3-4h12a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="currentColor"/><rect x="11" y="20" width="26" height="8" rx="4" fill="#fff"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 48 48"><rect x="3" y="15" width="42" height="18" rx="3" fill="currentColor"/><path d="M10 15v8M17 15v5M24 15v8M31 15v5M38 15v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-sensor" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="5" fill="currentColor"/><circle cx="16" cy="24" r="7" fill="#fff"/><circle cx="32" cy="24" r="7" fill="#fff"/><circle cx="16" cy="24" r="3" fill="currentColor"/><circle cx="32" cy="24" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-board" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="30" rx="3" fill="currentColor"/><path d="M12 15h24M12 22h16M12 29h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M16 36l-4 8M32 36l4 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 4l6.2 12.9 14.1 1.8-10.3 9.8 2.6 14L24 35.6 11.4 42.5l2.6-14L3.7 18.7l14.1-1.8z" fill="currentColor"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 48 48"><path d="M14 6h20v14a10 10 0 0 1-20 0z" fill="currentColor"/><path d="M14 10H6v4a8 8 0 0 0 8 8M34 10h8v4a8 8 0 0 1-8 8" stroke="currentColor" stroke-width="3" fill="none"/><rect x="21" y="30" width="6" height="8" fill="currentColor"/><rect x="14" y="38" width="20" height="5" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-people" viewBox="0 0 48 48"><circle cx="16" cy="15" r="7" fill="currentColor"/><circle cx="33" cy="17" r="6" fill="currentColor" opacity=".7"/><path d="M3 41c0-9 6-14 13-14s13 5 13 14z" fill="currentColor"/><path d="M31 28c7 0 14 4 14 13H33" fill="currentColor" opacity=".7"/></symbol>
+  </defs>
+</svg>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="SIGHT E-JUST home"><img src="sight-logo.png" alt="IEEE SIGHT E-JUST Student Branch Affinity Group"></a>
+    <div class="links" id="links">
+      <a href="#impact">Impact</a>
+      <a href="#program">Program</a>
+      <a href="#process">Design process</a>
+      <a href="#lab">Helping Hands Lab</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#goals">Goals</a>
+      <a href="#future">Future</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="pulse" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>IEEE</b> TryEngineering STEM Grant Program</span>
+      <h1>STEM<span class="trail">-Trail</span><span class="v2">Vol. 2</span></h1>
+      <p class="tag">Engineering comes to every school in Borg Al Arab.</p>
+      <p class="sub">A three-phase outreach adventure by IEEE SIGHT E-JUST that inspires children aged 5 to 12 to see engineering as something they can do. No travel needed: we bring the lab to their classroom.</p>
+      <div class="cta">
+        <a class="btn main" href="#program">Explore the trail</a>
+        <a class="btn alt" href="#lab">Try the sensor lab</a>
+      </div>
+      <div class="facts">
+        <div class="fact" style="--c:var(--blue)"><b data-to="10">10</b><span>schools</span></div>
+        <div class="fact" style="--c:var(--copper)"><b data-to="300">300</b><span>students</span></div>
+        <div class="fact" style="--c:var(--teal)"><b>5–12</b><span>years old</span></div>
+        <div class="fact" style="--c:var(--violet)"><b data-to="3">3</b><span>phases</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-label="Animated tree with circuit roots, the SIGHT E-JUST emblem">
+      <svg class="tree" id="tree" viewBox="0 0 400 400" role="img" aria-label="Tree with copper leaves and circuit roots"></svg>
+      <div class="float" style="--c:var(--copper);--d:0s;left:2%;top:10%" title="Gears"><svg><use href="#i-gear"/></svg></div>
+      <div class="float" style="--c:var(--sun);--d:-1.2s;right:2%;top:4%" title="LED"><svg><use href="#i-led"/></svg></div>
+      <div class="float" style="--c:var(--teal);--d:-2.4s;left:-2%;top:46%" title="Chip"><svg><use href="#i-chip"/></svg></div>
+      <div class="float" style="--c:var(--pink);--d:-3.1s;right:-2%;top:42%" title="Buzzer"><svg><use href="#i-buzzer"/></svg></div>
+      <div class="float" style="--c:var(--violet);--d:-.6s;left:8%;bottom:6%" title="Scratch block"><svg><use href="#i-block"/></svg></div>
+      <div class="float" style="--c:var(--blue);--d:-1.9s;right:8%;bottom:4%" title="Sensor"><svg><use href="#i-sensor"/></svg></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= IMPACT ================= -->
+<section class="impact" id="impact">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Where it started</div>
+      <h2>From SIGHT Day to the school gate</h2>
+      <p class="lede">STEM-Trail grew out of SIGHT Day, our own entertaining-yet-educational STEM event, and from lessons learned across other IEEE units. Many underserved schools in Borg Al Arab cannot afford transport to events, so instead of asking students to come to a campus, we go to them.</p>
+    </div>
+    <div class="v1grid">
+      <div class="reveal">
+        <h3 style="margin-bottom:14px">Volume 1 (2026) in numbers</h3>
+        <div class="v1stats">
+          <div class="stat" style="--c:var(--blue)"><b data-to="240">240</b><span>students reached</span></div>
+          <div class="stat" style="--c:var(--copper)"><b data-to="12">12</b><span>teachers</span></div>
+          <div class="stat" style="--c:var(--teal)"><b data-to="10">10</b><span>poster teams<br>(30 students)</span></div>
+          <div class="stat" style="--c:var(--violet)"><b data-to="5">5</b><span>finalist teams in mentorship</span></div>
+          <div class="stat" style="--c:var(--pink);grid-column:1/-1"><b data-to="8">8</b><span>volunteers from IEEE RAS and WIE</span></div>
+        </div>
+        <p class="note">Volume 2 grows to 10 schools and about 300 students, split into ages 5–8 and 9–12.</p>
+      </div>
+      <div class="bars reveal">
+        <h3 style="margin-bottom:6px">What changed for the kids</h3>
+        <p class="note" style="margin:0 0 16px">Based on facilitators' observations in Volume 1. Volume 2 adds structured pre/post questions.</p>
+        <div class="seg" role="group" aria-label="Show results">
+          <button type="button" id="bBefore" aria-pressed="false">Before</button>
+          <button type="button" id="bAfter" aria-pressed="true">After</button>
+          <button type="button" id="bReplay" aria-pressed="false">Replay</button>
+        </div>
+        <div class="bar" style="--c:var(--blue);--t:80%" data-b="60" data-a="85">
+          <div class="lab"><span>Can explain engineering and technology clearly</span><em>85%</em></div>
+          <div class="track"><div class="fill"></div><i class="tick"></i></div>
+        </div>
+        <div class="bar" style="--c:var(--copper);--t:80%" data-b="30" data-a="90">
+          <div class="lab"><span>Can analyze a real problem before designing</span><em>90%</em></div>
+          <div class="track"><div class="fill"></div><i class="tick"></i></div>
+        </div>
+        <div class="bar" style="--c:var(--teal);--t:60%" data-b="30" data-a="70">
+          <div class="lab"><span>Interested in becoming an engineer</span><em>70%</em></div>
+          <div class="track"><div class="fill"></div><i class="tick"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAM ================= -->
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">The trail</div>
+      <h2>Three phases, one big spark</h2>
+      <p class="lede">Every session follows the Engineering Design Process. Workshops are delivered by trained SIGHT E-JUST volunteers with IEEE RAS and WIE support, and all materials are published online in Arabic as open resources.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Program phases">
+      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="ph1" style="--c:var(--blue)">Phase 1<small>Sessions and workshops</small></button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="ph2" style="--c:var(--copper)">Phase 2<small>Kid-friendly poster competition</small></button>
+      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="ph3" style="--c:var(--teal)">Phase 3<small>Mentorship and evaluation</small></button>
+    </div>
+
+    <div class="panel" id="ph1" role="tabpanel" aria-labelledby="t1">
+      <div class="age" role="group" aria-label="Choose an age group">
+        <span>Show activities for:</span>
+        <button type="button" data-age="young" aria-pressed="true">Ages 5–8</button>
+        <button type="button" data-age="older" aria-pressed="false">Ages 9–12</button>
+      </div>
+      <div class="cards">
+        <article class="card" style="--c:var(--blue)">
+          <span class="n">1</span>
+          <h3>Introduction</h3>
+          <p>Everyone together, all ages.</p>
+          <ul>
+            <li>What engineering is and its many fields</li>
+            <li>How technology solves real-world problems</li>
+            <li>What measurement is and why engineers measure</li>
+            <li>First steps in problem-solving and the scientific method</li>
+          </ul>
+        </article>
+        <article class="card" style="--c:var(--copper)">
+          <span class="n">2</span>
+          <h3>Hands-on</h3>
+          <p id="w2text"></p>
+          <ul id="w2list"></ul>
+        </article>
+        <article class="card" style="--c:var(--teal)">
+          <span class="n">3</span>
+          <h3>Helping Hands Lab: Sense, Measure, Help</h3>
+          <p id="w3text"></p>
+          <ul id="w3list"></ul>
+          <div class="chips"><span class="chip" style="--c:var(--teal)">New in Volume 2</span><span class="chip" style="--c:var(--blue)">Built with ICE Alex</span></div>
+        </article>
+      </div>
+      <p class="note" style="margin-top:18px">Helping Hands Lab is adapted from TryEngineering's Making Sense of Sensors, using its Arabic version where available. Temperature Tactics gives teams more practice with the Engineering Design Process.</p>
+    </div>
+
+    <div class="panel" id="ph2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="two">
+        <article class="card" style="--c:var(--copper)">
+          <h3>A challenge and exhibition at E-JUST</h3>
+          <p>During SIGHT Day 2027, student teams present their Helping Hands solutions to a panel of judges on the E-JUST campus, with parents and teachers cheering them on.</p>
+          <div class="chips"><span class="chip" style="--c:var(--copper)">20–25 teams</span><span class="chip" style="--c:var(--blue)">5 judges</span><span class="chip" style="--c:var(--teal)">Sunday, May 23, 2027</span></div>
+        </article>
+        <article class="card" style="--c:var(--sun)">
+          <h3>How teams are judged</h3>
+          <ul>
+            <li><b>Research depth:</b> did they understand the problem and who it affects?</li>
+            <li><b>Innovation:</b> is the idea fresh and useful?</li>
+            <li><b>Clarity:</b> can they explain it simply?</li>
+            <li><b>Design process:</b> did they use all the steps?</li>
+          </ul>
+          <div class="chips"><span class="chip" style="--c:var(--pink)">Certificates for everyone</span><span class="chip" style="--c:var(--violet)">5 finalist teams announced</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel" id="ph3" role="tabpanel" aria-labelledby="t3" hidden>
+      <div class="two">
+        <article class="card" style="--c:var(--teal)">
+          <h3>Mentoring the top 5 teams</h3>
+          <p>From June to October 2027, finalist teams (15–25 students) meet for two-hour sessions every two weeks.</p>
+          <ul>
+            <li>Idea refinement</li>
+            <li>Basic electronics, Scratch and Arduino</li>
+            <li>Prototyping</li>
+            <li>Presentation and communication skills</li>
+            <li>Community testing and feedback</li>
+          </ul>
+        </article>
+        <article class="card" style="--c:var(--violet)">
+          <h3>Keep going beyond the trail</h3>
+          <p>Mentors encourage finalists to join external competitions such as ISEF. The program closes with a final showcase at E-JUST on Sunday, October 17, 2027, with prototype demos, post-program surveys and student testimonials.</p>
+          <div class="chips"><span class="chip" style="--c:var(--violet)">Final showcase</span><span class="chip" style="--c:var(--copper)">Open-access handbook</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Every session, every team</div>
+      <h2>The Engineering Design Process</h2>
+      <p class="lede">Six steps that every child learns, from naming a problem to making it better. Tap a step to see what it looks like in the classroom.</p>
+    </div>
+    <div class="edp">
+      <svg class="wheel reveal" id="wheel" viewBox="0 0 400 400" role="group" aria-label="Engineering Design Process wheel"></svg>
+      <div class="edp-panel reveal" id="edpPanel" aria-live="polite"></div>
+    </div>
+    <div class="outcomes reveal">
+      <span class="chip" style="--c:var(--blue)">By the end, students can</span>
+      <span class="chip" style="--c:var(--copper)">Ask: name a problem and who it affects</span>
+      <span class="chip" style="--c:var(--teal)">Imagine: suggest several ideas</span>
+      <span class="chip" style="--c:var(--violet)">Plan: choose and sketch</span>
+      <span class="chip" style="--c:var(--pink)">Create: build a model or circuit</span>
+      <span class="chip" style="--c:#c99a12">Measure: read and record</span>
+      <span class="chip" style="--c:var(--leaf)">Test and Improve</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">New in Volume 2</div>
+      <h2>Helping Hands Lab: try it yourself</h2>
+      <p class="lede">Students design a helper for someone who has difficulty seeing or moving, and learn that every helper starts with a measurement. Slide the object, take five readings, then set an alert threshold, just like the ages 9–12 do with a distance sensor and a buzzer.</p>
+    </div>
+    <div class="labbox reveal">
+      <div class="labgrid">
+        <div>
+          <svg id="scene" viewBox="0 0 600 240" role="img" aria-label="Distance sensor measuring an object">
+            <rect x="0" y="190" width="600" height="50" fill="#d8ebf9"/>
+            <polygon id="beam" fill="#f6b93b" opacity=".28"/>
+            <!-- sensor -->
+            <g transform="translate(24 98)">
+              <rect width="64" height="64" rx="12" fill="#1b6ca8"/>
+              <circle cx="20" cy="32" r="12" fill="#fff"/><circle cx="46" cy="32" r="12" fill="#fff" />
+              <circle cx="20" cy="32" r="5" fill="#0f4c81"/><circle cx="46" cy="32" r="5" fill="#0f4c81"/>
+            </g>
+            <!-- threshold -->
+            <line id="thrLine" y1="40" y2="190" stroke="#ec5b8c" stroke-width="4" stroke-dasharray="8 6"/>
+            <text id="thrTxt" y="32" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="15" fill="#ec5b8c">alert line</text>
+            <!-- object -->
+            <g id="obj"><rect x="-20" y="106" width="40" height="84" rx="10" fill="#c9622f"/><circle cx="0" cy="88" r="20" fill="#f0a070"/><circle cx="-7" cy="85" r="3" fill="#14283d"/><circle cx="7" cy="85" r="3" fill="#14283d"/><path d="M-7 96q7 6 14 0" stroke="#14283d" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            <!-- ruler -->
+            <line x1="106" y1="214" x2="506" y2="214" stroke="#0f4c81" stroke-width="3"/>
+            <g id="ticks" stroke="#0f4c81" stroke-width="2"></g>
+            <!-- LED and buzzer -->
+            <g transform="translate(470 18)">
+              <circle id="led" cx="20" cy="20" r="16" fill="#5bbf4a"/>
+              <circle id="ledGlow" cx="20" cy="20" r="22" fill="none" stroke="#5bbf4a" stroke-width="4" opacity=".4"/>
+            </g>
+            <g transform="translate(530 14)" id="buz" color="#ec5b8c" style="transform-box:fill-box"><svg width="46" height="46"><use href="#i-buzzer"/></svg></g>
+            <g id="rings" transform="translate(553 37)" style="display:none"><circle class="ring" r="22" fill="none" stroke="#ec5b8c" stroke-width="3"/><circle class="ring" r="22" fill="none" stroke="#ec5b8c" stroke-width="3" style="animation-delay:.35s"/></g>
+          </svg>
+          <div class="read">
+            <div class="readout"><span id="dRead">50</span><small> cm</small></div>
+            <div class="status" id="status">All clear</div>
+          </div>
+          <label class="rng" for="dist">Move the object <span id="dVal">50 cm</span></label>
+          <input type="range" id="dist" min="5" max="100" value="50">
+          <label class="rng" for="thr">Alert threshold <span id="tVal">30 cm</span></label>
+          <input type="range" id="thr" min="10" max="80" value="30">
+        </div>
+        <div>
+          <h3>Measurement task</h3>
+          <p style="color:var(--ink-soft);margin-top:6px">Record five readings at different distances, then check that your alert works.</p>
+          <div class="ctrls">
+            <button type="button" id="rec">Record reading</button>
+            <button type="button" class="ghost" id="reset">Reset</button>
+            <button type="button" class="ghost" id="snd" aria-pressed="false">Sound off</button>
+          </div>
+          <table class="tbl" aria-label="Recorded readings">
+            <thead><tr><th>#</th><th>Distance</th><th>Alert?</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="mission" id="mission" aria-live="polite">0 of 5 readings recorded.</p>
+          <div class="chips" style="margin-top:6px">
+            <span class="chip" style="--c:var(--teal)">Sense</span><span class="chip" style="--c:var(--blue)">Measure</span><span class="chip" style="--c:var(--pink)">Help</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+<section class="schedule" id="schedule">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Day by day</div>
+      <h2>What a visit looks like</h2>
+      <p class="lede">Each school gets two workshop visits, then everyone meets at E-JUST for the Poster Challenge.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Schedules">
+      <button class="tab" role="tab" aria-selected="true" data-s="A" style="--c:var(--blue)">Visit A<small>3 hours · school</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-s="B" style="--c:var(--teal)">Visit B<small>2.5 hours · school</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-s="C" style="--c:var(--copper)">Poster Challenge<small>Sunday, May 23 · E-JUST</small></button>
+    </div>
+    <div class="sched" id="sched" role="tabpanel"></div>
+    <p class="note" id="schedNote" style="margin-top:16px"></p>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="timeline" id="timeline">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">December 2026 to October 2027</div>
+      <h2>The road ahead</h2>
+      <p class="lede">Tap a bar to jump to its phase, or slide through the cards. The program concludes in October 2027 and the final report goes to IEEE TryEngineering before November 1.</p>
+    </div>
+    <div class="gantt reveal"><div class="grid" id="gantt"></div></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous phase">‹</button><button type="button" id="next" aria-label="Next phase">›</button></div>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Phase cards, use left and right arrow keys"></div>
+  </div>
+</section>
+
+<!-- ================= PEOPLE ================= -->
+<section class="people" id="people">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Who joins the trail</div>
+      <h2>A whole community in motion</h2>
+      <p class="lede">Students, teachers, parents, judges and volunteers all play a part.</p>
+    </div>
+    <div class="pgrid">
+      <div class="person reveal"><b data-to="270" data-to2="300">270–300</b><span>students in workshops</span><small>10 schools, about 27–30 per school</small></div>
+      <div class="person reveal"><b data-to="150" data-to2="200">150–200</b><span>students on event day</span><small>Including interested students from the school community</small></div>
+      <div class="person reveal"><b data-to="20" data-to2="25">20–25</b><span>competition teams</span><small>About 60–75 students</small></div>
+      <div class="person reveal"><b data-to="5">5</b><span>mentored finalist teams</span><small>June to October 2027</small></div>
+      <div class="person reveal"><b data-to="20" data-to2="25">20–25</b><span>teachers and educators</span><small>Trained to repeat the activities</small></div>
+      <div class="person reveal"><b data-to="30" data-to2="40">30–40</b><span>parents</span><small>Watching workshops and event day</small></div>
+      <div class="person reveal"><b data-to="5">5</b><span>judges</span><small>Scoring in parallel</small></div>
+      <div class="person reveal"><b>RAS + WIE</b><span>volunteers</span><small>With trained SIGHT E-JUST facilitators</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOALS ================= -->
+<section class="goals" id="goals">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Our promise</div>
+      <h2>Goals and objectives</h2>
+    </div>
+    <div class="mission-card reveal">
+      <b>Goal.</b> Give children in underserved schools early, meaningful exposure to engineering so they see it as relevant and achievable in their own lives. By sparking curiosity and building confidence, STEM-Trail helps students imagine themselves as future engineers and problem-solvers. It aligns with TryEngineering's early STEM inspiration, the IEEE Instrumentation and Measurement Society's mission of introducing sensing and measurement to young learners, and the missions of IEEE RAS and WIE.
+    </div>
+    <div class="chips reveal" style="margin:0 0 26px">
+      <span class="chip" style="--c:var(--blue)">Show how engineers solve everyday problems in Borg Al Arab</span>
+      <span class="chip" style="--c:var(--copper)">Design and measure simple solutions for the community</span>
+      <span class="chip" style="--c:var(--teal)">Build a lasting STEM ecosystem with Arabic content</span>
+      <span class="chip" style="--c:var(--violet)">Remove logistical and awareness barriers</span>
+    </div>
+    <div class="ogrid" id="ogrid"></div>
+  </div>
+</section>
+
+<!-- ================= EVALUATION ================= -->
+<section class="eval" id="eval">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">How we know it worked</div>
+      <h2>Evaluation plan</h2>
+      <p class="lede">Volume 1 relied mainly on facilitators' observations. Volume 2 adds structured pre/post questions so every objective has a measure. Data uses school codes, never student names.</p>
+    </div>
+    <div class="etabs reveal" role="tablist" id="etabs" aria-label="Evaluation topics"></div>
+    <div class="epanel" id="epanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= FUTURE ================= -->
+<section class="future" id="future">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Beyond one volume</div>
+      <h2>A permanent outreach framework</h2>
+      <p class="lede">STEM-Trail is built to keep growing, not to be a one-time event.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal" style="--c:var(--blue)"><h3>Resources are reused</h3><p>Kits, sensors and the TryEngineering banner stay for future volumes.</p></div>
+      <div class="pillar reveal" style="--c:var(--copper)"><h3>Content stays open</h3><p>Slides, guides, worksheets and the Teacher's Handbook, including the new Helping Hands guide, are published online in Arabic.</p></div>
+      <div class="pillar reveal" style="--c:var(--teal)"><h3>People continue</h3><p>SIGHT's training pathway keeps preparing facilitators, and trained teachers can repeat activities using the guides.</p></div>
+      <div class="pillar reveal" style="--c:var(--violet)"><h3>Partners grow</h3><p>Long-term school partnerships, with continued support from E-JUST and ICE Alex.</p></div>
+    </div>
+    <div class="road">
+      <div class="stop reveal" style="--c:var(--blue)"><b>2026</b><p>Volume 1 reaches 240 students and 12 teachers.</p></div>
+      <div class="stop reveal" style="--c:var(--copper)"><b>2027</b><p>Volume 2: 10 schools, about 300 students, Helping Hands Lab, and an updated Arabic Teacher's Handbook.</p></div>
+      <div class="stop reveal" style="--c:var(--teal)"><b>2028</b><p>Partner with technology firms in Borg Al Arab and train other IEEE Egypt chapters to run STEM-Trail.</p></div>
+      <div class="stop reveal" style="--c:var(--violet)"><b>2030</b><p>A national program across 10 Egyptian cities with industry and educational partners.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Moments from the trail</div>
+      <h2>Gallery</h2>
+      <p class="lede">Illustrated scenes for now. Tap any tile to swap in a real photo from your device; it shows on your screen while this page is open.</p>
+    </div>
+    <div class="gg" id="gg"></div>
+    <input type="file" id="pick" accept="image/*" hidden>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:28px">
+      <div class="eyebrow">Together</div>
+      <h2>Our partners</h2>
+    </div>
+    <div class="plist">
+      <div class="part reveal" style="--c:var(--blue)"><i></i><div><b>IEEE TryEngineering</b><span>Early STEM inspiration and the Making Sense of Sensors lesson.</span></div></div>
+      <div class="part reveal" style="--c:var(--copper)"><i></i><div><b>IEEE SIGHT E-JUST</b><span>Program lead, facilitator training and curriculum.</span></div></div>
+      <div class="part reveal" style="--c:var(--teal)"><i></i><div><b>IEEE RAS and WIE</b><span>Volunteers who support workshop delivery.</span></div></div>
+      <div class="part reveal" style="--c:var(--violet)"><i></i><div><b>ICE Alex</b><span>Co-created the Helping Hands Lab.</span></div></div>
+      <div class="part reveal" style="--c:var(--pink)"><i></i><div><b>Egypt-Japan University of Science and Technology</b><span>Hosts the Poster Challenge and final showcase.</span></div></div>
+      <div class="part reveal" style="--c:#c99a12"><i></i><div><b>IEEE Instrumentation and Measurement Society</b><span>Mission to introduce sensing and measurement to young learners.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logos"><img src="sight-logo.png" alt="IEEE SIGHT E-JUST"><img src="tryengineering.jpg" alt="TryEngineering, powered by IEEE"></div>
+    <p><strong>STEM-Trail Volume 2</strong><br>Bringing engineering to the schools of Borg Al Arab, Egypt. An IEEE SIGHT E-JUST outreach program, powered by IEEE TryEngineering.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+  /* ---------- reveal on scroll (transform only, content always visible) ---------- */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12}) : null;
+  $$('.reveal').forEach(function(n){ io ? io.observe(n) : n.classList.add('in'); });
+
+  /* ---------- counters ---------- */
+  function fmt(el,a,b){ el.textContent = b!=null ? a+'–'+b : String(a); }
+  if(io && !reduce){
+    var co = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; co.unobserve(e.target);
+        var n=e.target, to=+n.dataset.to, to2=n.dataset.to2?+n.dataset.to2:null, t0=performance.now();
+        (function step(t){
+          var p=Math.min(1,(t-t0)/1200), k=1-Math.pow(1-p,3);
+          fmt(n,Math.round(to*k),to2!=null?Math.round(to2*k):null);
+          if(p<1) requestAnimationFrame(step); else fmt(n,to,to2);
+        })(t0);
+      });
+    },{threshold:.4});
+    $$('[data-to]').forEach(function(n){co.observe(n)});
+  }
+
+  /* ---------- scrollspy ---------- */
+  var linkEls=$$('#links a');
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        linkEls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  linkEls.forEach(function(a){var t=$(a.getAttribute('href')); if(t) spy.observe(t);});
+
+  /* ---------- hero tree (SIGHT emblem) ---------- */
+  (function(){
+    var svg=$('#tree'), NS='http://www.w3.org/2000/svg';
+    function mk(t,a,p){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);(p||svg).appendChild(n);return n}
+    // base lens
+    mk('path',{d:'M30 292 A170 78 0 0 0 370 292 Z',fill:'#1b6ca8'});
+    // trunk and branches
+    var tr='#1b6ca8';
+    mk('path',{d:'M200 296 L200 224',stroke:tr,'stroke-width':20,'stroke-linecap':'round',fill:'none'});
+    mk('path',{d:'M200 232 C196 196 176 168 150 140',stroke:tr,'stroke-width':14,'stroke-linecap':'round',fill:'none'});
+    mk('path',{d:'M200 232 C206 196 228 168 256 138',stroke:tr,'stroke-width':14,'stroke-linecap':'round',fill:'none'});
+    mk('path',{d:'M172 178 C160 170 150 168 138 150',stroke:tr,'stroke-width':8,'stroke-linecap':'round',fill:'none'});
+    mk('path',{d:'M232 176 C246 168 256 162 270 146',stroke:tr,'stroke-width':8,'stroke-linecap':'round',fill:'none'});
+    // leaves
+    var cols=['#c9622f','#d9743f','#e8935e','#b4521f','#f0a070','#d0683a'];
+    var seed=7; function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+    for(var i=0;i<92;i++){
+      var a=rnd()*Math.PI*2, r=Math.sqrt(rnd());
+      var x=205+Math.cos(a)*r*128, y=104+Math.sin(a)*r*84;
+      if(y>150) y=150-(y-150)*.4;
+      var g=mk('g',{transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+Math.round(rnd()*360)+')'});
+      var s=0.8+rnd()*.9;
+      var lf=mk('path',{d:'M0 0 C6 -9 17 -9 24 0 C17 9 6 9 0 0Z',fill:cols[i%cols.length],transform:'scale('+s.toFixed(2)+')',class:'leaf'},g);
+      lf.style.setProperty('--d',(-rnd()*4).toFixed(2)+'s');
+    }
+    // circuit roots (white lines on blue base)
+    var paths=[
+      'M200 296 V318 H150 V336 H112','M200 296 V330 H236 V346 H288','M200 312 H200 V352',
+      'M150 318 V300 H100','M236 330 V312 H300 V300','M150 336 V352 H170','M236 346 V362 H206'
+    ];
+    var nodes=[[112,336],[288,346],[200,352],[100,300],[300,300],[170,352],[206,362]];
+    paths.forEach(function(d,i){
+      var p=mk('path',{d:d,stroke:'#fff','stroke-width':3.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',class:'root'});
+      var len=p.getTotalLength?p.getTotalLength():120; p.style.setProperty('--len',len);
+      p.style.animationDelay=(i*.25)+'s';
+    });
+    nodes.forEach(function(n,i){
+      var c=mk('circle',{cx:n[0],cy:n[1],r:5,fill:'#fff',class:'node'});
+      c.style.setProperty('--d',(i*.4)+'s');
+    });
+  })();
+
+  /* ---------- hero pulse canvas ---------- */
+  (function(){
+    var cv=$('#pulse'); if(!cv||reduce) return;
+    var ctx=cv.getContext('2d'), W,H, lines=[], pulses=[];
+    function build(){
+      var r=cv.getBoundingClientRect(); var dpr=Math.min(2,window.devicePixelRatio||1);
+      W=cv.width=r.width*dpr; H=cv.height=r.height*dpr; ctx.setTransform(1,0,0,1,0,0);
+      lines=[]; pulses=[];
+      var step=60*dpr, n=Math.round(W/step/1.4);
+      for(var i=0;i<n;i++){
+        var x=Math.round((Math.random()*W)/step)*step, y=Math.round((Math.random()*H)/step)*step, pts=[[x,y]];
+        for(var k=0;k<5;k++){
+          var horiz=k%2===0, d=(Math.random()<.5?-1:1)*step*(1+Math.floor(Math.random()*3));
+          x+=horiz?d:0; y+=horiz?0:d; pts.push([x,y]);
+        }
+        lines.push(pts);
+        pulses.push({l:i,t:Math.random(),v:.0016+Math.random()*.002,c:['#1b6ca8','#c9622f','#12b5a2','#7a5cf0'][i%4]});
+      }
+    }
+    function pos(pts,t){
+      var segs=[],tot=0,i;
+      for(i=1;i<pts.length;i++){var l=Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]);segs.push(l);tot+=l}
+      var d=t*tot;
+      for(i=0;i<segs.length;i++){ if(d<=segs[i]){var k=d/segs[i];return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]} d-=segs[i]; }
+      return pts[pts.length-1];
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.lineWidth=2; ctx.strokeStyle='rgba(27,108,168,.13)'; ctx.lineJoin='round';
+      lines.forEach(function(p){ctx.beginPath();p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.stroke();
+        ctx.fillStyle='rgba(27,108,168,.22)';ctx.beginPath();ctx.arc(p[0][0],p[0][1],5,0,7);ctx.fill();});
+      pulses.forEach(function(s){
+        s.t+=s.v; if(s.t>1)s.t=0;
+        var q=pos(lines[s.l],s.t); ctx.fillStyle=s.c; ctx.globalAlpha=.85;
+        ctx.beginPath();ctx.arc(q[0],q[1],6,0,7);ctx.fill(); ctx.globalAlpha=1;
+      });
+      requestAnimationFrame(draw);
+    }
+    build(); draw();
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,250)});
+  })();
+
+  /* ---------- Volume 1 bars ---------- */
+  (function(){
+    var bars=$$('.bar'), bB=$('#bBefore'), bA=$('#bAfter'), bR=$('#bReplay');
+    function set(mode){
+      bars.forEach(function(b){ var v=mode==='before'?b.dataset.b:b.dataset.a;
+        $('.fill',b).style.setProperty('--w',v+'%'); $('em',b).textContent=v+'%'; });
+      bB.setAttribute('aria-pressed',mode==='before'); bA.setAttribute('aria-pressed',mode==='after');
+    }
+    function replay(){ set('before'); setTimeout(function(){set('after')},reduce?0:500); }
+    bB.onclick=function(){set('before')}; bA.onclick=function(){set('after')}; bR.onclick=replay;
+    set('after');
+    if(io){ var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){o.disconnect();replay();} },{threshold:.5}); o.observe($('.bars')); }
+  })();
+
+  /* ---------- program tabs ---------- */
+  (function(){
+    var tabs=['t1','t2','t3'].map(function(id){return document.getElementById(id)});
+    tabs.forEach(function(t){
+      t.onclick=function(){
+        tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
+      };
+    });
+    var ages={
+      young:{
+        w2:'Ages 5–8 learn how computers follow instructions.',
+        w2l:['Programming concepts with pseudocode','Scratch: snap blocks together to make a story move','Build a tiny program as a team'],
+        w3:'Little engineers measure with their own bodies, then build a helper.',
+        w3l:['Measure distances with hands, steps and rulers','Build a paper model of a helper','Light it up with an LED']
+      },
+      older:{
+        w2:'Ages 9–12 explore how information travels.',
+        w2l:['A "message passing" activity on communication systems','Spot where messages get lost or slowed down','Design a way to improve information flow in their own school'],
+        w3:'Older students become sensor engineers.',
+        w3l:['Use a distance or light sensor to take readings','Record them in a table and choose a threshold','Build a circuit that sounds a buzzer','Test its accuracy, then improve it']
+      }
+    };
+    function showAge(k){
+      var a=ages[k];
+      $('#w2text').textContent=a.w2; $('#w3text').textContent=a.w3;
+      $('#w2list').innerHTML=a.w2l.map(function(x){return '<li>'+x+'</li>'}).join('');
+      $('#w3list').innerHTML=a.w3l.map(function(x){return '<li>'+x+'</li>'}).join('');
+      $$('.age button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.age===k)});
+    }
+    $$('.age button').forEach(function(b){b.onclick=function(){showAge(b.dataset.age)}});
+    showAge('young');
+  })();
+
+  /* ---------- design process wheel ---------- */
+  (function(){
+    var steps=[
+      {n:'Ask',c:'#c9622f',d:'Name a real problem and who it affects. Why is it hard for someone to cross the room, or to find the door?',k:'In class: "Who needs help, and with what?"'},
+      {n:'Imagine',c:'#12b5a2',d:'Suggest as many ideas as possible. No idea is too silly in the brainstorm.',k:'In class: teams shout out ideas while a scribe collects them.'},
+      {n:'Plan',c:'#7a5cf0',d:'Choose one idea and sketch it with labels and a list of parts.',k:'In class: a design sheet with a drawing and a parts list.'},
+      {n:'Create',c:'#ec5b8c',d:'Build a model or circuit. Every team builds something in every workshop.',k:'In class: a paper helper with an LED, or a sensor circuit with a buzzer.'},
+      {n:'Test',c:'#f6b93b',d:'Try it out, read the measurements and observe what really happens.',k:'In class: record five readings and check if the alert works.'},
+      {n:'Improve',c:'#5bbf4a',d:'Change the design based on the results, then test again.',k:'In class: move the threshold, fix the wiring, try once more.'}
+    ];
+    var svg=$('#wheel'), NS='http://www.w3.org/2000/svg', cur=0, auto=!reduce, timer;
+    function mk(t,a,p){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);(p||svg).appendChild(n);return n}
+    mk('circle',{cx:200,cy:200,r:130,fill:'none',stroke:'rgba(255,255,255,.18)','stroke-width':3,'stroke-dasharray':'6 10'});
+    var core=mk('circle',{cx:200,cy:200,r:62,fill:'#12385c'});
+    var ct=mk('text',{x:200,y:196,'text-anchor':'middle',fill:'#fff','font-size':19}); ct.textContent='Engineering';
+    var ct2=mk('text',{x:200,y:220,'text-anchor':'middle',fill:'#f6b93b','font-size':19}); ct2.textContent='Design Process';
+    var gs=steps.map(function(s,i){
+      var a=-Math.PI/2+i*Math.PI/3, x=200+Math.cos(a)*130, y=200+Math.sin(a)*130;
+      var g=mk('g',{class:'dot',tabindex:0,role:'button','aria-label':'Step '+(i+1)+': '+s.n});
+      mk('circle',{cx:x,cy:y,r:36,fill:s.c,stroke:'#fff','stroke-width':4},g);
+      var t=mk('text',{x:x,y:y+6,'text-anchor':'middle',fill:'#fff','font-size':15},g); t.textContent=s.n;
+      var b=mk('text',{x:x,y:y-18,'text-anchor':'middle',fill:'#fff','font-size':12,opacity:.85},g); b.textContent=(i+1);
+      g.onclick=function(){auto=false;show(i)};
+      g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();auto=false;show(i)}};
+      return g;
+    });
+    function show(i){
+      cur=i; var s=steps[i];
+      gs.forEach(function(g,j){g.style.opacity=j===i?1:.55; g.firstChild.setAttribute('r',j===i?42:36)});
+      $('#edpPanel').style.setProperty('--c',s.c);
+      $('#edpPanel').innerHTML='<div class="big">'+(i+1)+'</div><h3>'+s.n+'</h3><p>'+s.d+'</p><div class="kid">'+s.k+'</div>';
+    }
+    show(0);
+    if(!reduce) setInterval(function(){ if(auto) show((cur+1)%6) },3800);
+  })();
+
+  /* ---------- sensor lab ---------- */
+  (function(){
+    var dist=$('#dist'), thr=$('#thr'), recs=[], sound=false, actx=null, beepT=null, done=false;
+    var X0=106, X1=506;
+    var ticks=$('#ticks'), NS='http://www.w3.org/2000/svg';
+    for(var i=0;i<=10;i++){
+      var x=X0+(X1-X0)*i/10, l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',208);l.setAttribute('y2',220);ticks.appendChild(l);
+      if(i%2===0){var t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',236);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','12');t.setAttribute('fill','#0f4c81');t.setAttribute('font-family','Nunito');t.textContent=i*10;ticks.appendChild(t);}
+    }
+    function px(d){return X0+(X1-X0)*d/100}
+    function beep(){
+      if(!sound) return;
+      try{
+        var o=actx.createOscillator(), g=actx.createGain();
+        o.type='square'; o.frequency.value=880; g.gain.value=.05;
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.12);
+      }catch(e){}
+    }
+    function update(){
+      var d=+dist.value, t=+thr.value, alert=d<=t;
+      $('#dRead').textContent=d; $('#dVal').textContent=d+' cm'; $('#tVal').textContent=t+' cm';
+      $('#obj').setAttribute('transform','translate('+px(d)+' 0)');
+      $('#beam').setAttribute('points','88,118 '+(px(d)-20)+',100 '+(px(d)-20)+',180 88,142');
+      var tl=$('#thrLine'); tl.setAttribute('x1',px(t)); tl.setAttribute('x2',px(t));
+      var tt=$('#thrTxt'); tt.setAttribute('x',Math.min(440,px(t)));
+      var st=$('#status'); st.textContent=alert?'ALERT! Too close':'All clear'; st.classList.toggle('alert',alert);
+      var c=alert?'#ec5b8c':'#5bbf4a';
+      $('#led').setAttribute('fill',c); $('#ledGlow').setAttribute('stroke',c);
+      $('#rings').style.display=alert?'block':'none';
+      if(alert && !beepT){ beep(); beepT=setInterval(beep,350); }
+      if(!alert && beepT){ clearInterval(beepT); beepT=null; }
+    }
+    function render(){
+      $('#rows').innerHTML=recs.map(function(r,i){
+        return '<tr><td>'+(i+1)+'</td><td>'+r.d+' cm</td><td class="'+(r.a?'ok':'no')+'">'+(r.a?'Buzzer on':'Quiet')+'</td></tr>';
+      }).join('') || '<tr><td colspan="3" style="color:var(--ink-soft)">No readings yet. Slide the object and press Record.</td></tr>';
+      var m=$('#mission');
+      if(recs.length<5) m.textContent=recs.length+' of 5 readings recorded.';
+      else m.textContent='Mission complete! Your alert fires at '+thr.value+' cm or closer. Slide the object to test it, then improve the threshold.';
+    }
+    function confetti(){
+      if(reduce) return;
+      var cs=['#c9622f','#1b6ca8','#12b5a2','#f6b93b','#ec5b8c','#7a5cf0'];
+      for(var i=0;i<36;i++){
+        var c=el('div','confetti'); c.style.left=Math.random()*100+'vw'; c.style.background=cs[i%6];
+        c.style.setProperty('--x',(Math.random()*160-80)+'px'); c.style.animationDelay=(Math.random()*.4)+'s';
+        document.body.appendChild(c); setTimeout(function(n){n.remove()},2500,c);
+      }
+    }
+    $('#rec').onclick=function(){
+      if(recs.length>=5){return}
+      recs.push({d:+dist.value,a:+dist.value<=+thr.value}); render();
+      if(recs.length===5 && !done){done=true;confetti()}
+    };
+    $('#reset').onclick=function(){recs=[];done=false;render()};
+    $('#snd').onclick=function(){
+      sound=!sound; this.setAttribute('aria-pressed',sound); this.textContent=sound?'Sound on':'Sound off';
+      if(sound && !actx){ try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){sound=false;this.textContent='Sound unavailable';this.setAttribute('aria-pressed','false')} }
+      if(sound) beep();
+    };
+    dist.oninput=update; thr.oninput=update;
+    update(); render();
+  })();
+
+  /* ---------- schedules ---------- */
+  (function(){
+    var data={
+      A:{c:'var(--blue)',note:'Pre-assessments are given at the start of Visit A, and activity guides are left with teachers.',items:[
+        ['09:00–09:45','Part 1: Engineering and problem-solving','All students together',45],
+        ['09:45–10:00','Break and refreshments','',15],
+        ['10:00–11:30','Part 2: Hands-on by age','Ages 5–8: pseudocode and Scratch. Ages 9–12: communication systems and message passing. Run in parallel.',90],
+        ['11:30–12:00','Post-activity questions and teacher briefing','',30]]},
+      B:{c:'var(--teal)',note:'Post-assessment and survey wrap up the school visits.',items:[
+        ['09:00–09:20','Recap of the Engineering Design Process','Ask, Imagine, Plan, Create, Test, Improve',20],
+        ['09:20–10:50','Helping Hands Lab: build and test a helper','Ages 5–8: paper model and LED. Ages 9–12: sensor circuit with buzzer.',90],
+        ['10:50–11:10','Break and refreshments','',20],
+        ['11:10–11:30','Share designs, post-assessment and survey','',20]]},
+      C:{c:'var(--copper)',note:'Schools and parents arrange student travel to E-JUST.',items:[
+        ['09:00–09:30','Arrival and registration','',30],
+        ['09:30–10:00','Opening and welcome','',30],
+        ['10:00–10:20','Engineering Design Process warm-up activity','',20],
+        ['10:20–11:50','Team presentations and judging','About 5 minutes per team, judges in parallel',90],
+        ['11:50–12:20','Break and refreshments','',30],
+        ['12:20–13:10','Open hands-on stations','Helping Hands demo, Scratch and circuits',50],
+        ['13:10–13:40','Judges\' deliberation and mini activity for students','',30],
+        ['13:40–14:15','Awards and certificates','Announcement of the 5 finalist teams',35],
+        ['14:15','Closing','',0]]}
+    };
+    var btns=$$('[data-s]');
+    function show(k){
+      var d=data[k];
+      btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.s===k)});
+      $('#sched').innerHTML=d.items.map(function(s){
+        return '<div class="slot" style="--c:'+d.c+';--w:'+Math.max(6,Math.round(s[3]/90*100))+'%"><time>'+s[0]+'</time><div><b>'+s[1]+'</b>'+(s[2]?'<span>'+s[2]+'</span>':'')+(s[3]?'<div class="dur"></div>':'')+'</div></div>';
+      }).join('');
+      $('#schedNote').textContent=d.note;
+    }
+    btns.forEach(function(b){b.onclick=function(){show(b.dataset.s)}});
+    show('A');
+  })();
+
+  /* ---------- timeline ---------- */
+  (function(){
+    var P=[
+      {id:'p0',c:'var(--violet)',n:'Phase 0 · Preparation',w:'December 2026 – February 2027',s:0,e:2,
+        it:[['Dec 1 – Jan 15','Update the Volume 1 curriculum, design the Helping Hands Lab with ICE Alex and finalize the pre/post questions.'],
+            ['Dec 15 – Feb 11','Train SIGHT facilitators through the human-centered design and Arduino pathway; recruit RAS and WIE volunteers.'],
+            ['Jan 3 – Feb 11','Visit 12 candidate schools and shortlist 10.']],
+        o:'Updated curriculum, facilitator roster, school shortlist'},
+      {id:'p1',c:'var(--blue)',n:'Phase 1 · School workshops',w:'February – May 2027',s:2,e:5,
+        it:[['Feb 15–28','Kits and sensor sets get ready for the workshops.'],
+            ['Mar 1–11','Sign agreements with 10 schools, fix the workshop calendar, print worksheets and flyers.'],
+            ['Mar 14 – Apr 29','Workshops in 10 schools, about 1.5 schools per week, two visits per school.'],
+            ['Apr 30 – May 6','Make-up sessions and workshop report; teachers trained.']],
+        o:'Signed agreements, photos, survey data, teacher materials'},
+      {id:'p2',c:'var(--copper)',n:'Phase 2 · Poster challenge',w:'April – May 2027',s:4,e:5,
+        it:[['Apr 18 – May 9','Competition guidelines go out and teams register (target 20–25).'],
+            ['Apr 25 – May 9','Secure the E-JUST venue and recruit 5 judges.'],
+            ['May 10–20','Teams finalize posters with facilitator support; certificates are printed.'],
+            ['Sunday, May 23','Poster Challenge at SIGHT Day 2027, E-JUST.']],
+        o:'Results, attendance records, teams database'},
+      {id:'p3',c:'var(--teal)',n:'Phase 3 · Mentoring',w:'June – October 2027',s:6,e:10,
+        it:[['June','Kickoff with the top 5 teams: "Refining Your Idea".'],
+            ['July','"Technical Skills": Arduino, Scratch, sensors, prototyping.'],
+            ['August','"Building Your Prototype" and a mid-program evaluation.'],
+            ['September','"Presentation and Communication Skills".'],
+            ['Oct 1–14','"Community Testing and Feedback" and final refinements.']],
+        o:'Mentoring logs, learning plans, testing reports, prototypes'},
+      {id:'p4',c:'var(--pink)',n:'Phase 4 · Showcase',w:'October 2027',s:10,e:10,
+        it:[['Sunday, Oct 17','Final showcase at E-JUST: teams present prototypes, post-program surveys and testimonials.'],
+            ['Oct 18–21','Program activities conclude; publish the updated Arabic Teacher\'s Handbook and the Helping Hands activity guide.']],
+        o:'Open-access Arabic resources'},
+      {id:'p5',c:'#c99a12',n:'Phase 5 · Reporting',w:'October 2027',s:10,e:10,
+        it:[['Oct 22–28','Data analysis and report writing; submit the Final Report to IEEE TryEngineering before November 1, 2027.']],
+        o:'Final Report'}
+    ];
+    var months=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
+    var g=$('#gantt'); g.appendChild(el('div'));
+    months.forEach(function(m){g.appendChild(el('div','m',m))});
+    var sc=$('#scroller');
+    P.forEach(function(p){
+      g.appendChild(el('div','nm',p.n.split(' · ')[0]+' '+p.n.split(' · ')[1].toLowerCase().replace(/^./,function(c){return c})));
+      var b=el('button','gbar'); b.type='button'; b.style.setProperty('--c',p.c); b.style.setProperty('--s',p.s+2); b.style.setProperty('--n',p.e-p.s+1);
+      b.setAttribute('aria-label',p.n+', '+p.w);
+      b.onclick=function(){
+        var c=document.getElementById('card-'+p.id);
+        sc.scrollTo({left:c.offsetLeft-sc.offsetLeft-4,behavior:reduce?'auto':'smooth'});
+        c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+      };
+      // place bar: grid auto-placement needs explicit row; fill empties
+      g.appendChild(el('div')); // spacer replaced below
+      g.lastChild.remove();
+      var row=el('div'); row.style.display='contents'; row.appendChild(b);
+      // bar uses grid-column; ensure it lands on the label's row
+      b.style.gridRow='auto';
+      g.appendChild(b);
+      var fillRest=11-(p.s)-(p.e-p.s+1);
+      // fill leading and trailing cells so each phase occupies one row
+      if(p.s>0){ for(var i=0;i<p.s;i++){ var f=el('div'); f.style.gridColumn=(i+2); f.style.gridRow='auto'; g.insertBefore(f,b);} }
+      for(var j=0;j<fillRest;j++) g.appendChild(el('div'));
+      var c=el('article','tcard'); c.id='card-'+p.id; c.style.setProperty('--c',p.c);
+      c.innerHTML='<div class="when">'+p.w+'</div><h3>'+p.n+'</h3><ol>'+p.it.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ol><div class="out">Deliverable: '+p.o+'</div>';
+      sc.appendChild(c);
+    });
+    function by(d){var w=$('.tcard',sc).offsetWidth+18; sc.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})}
+    $('#prev').onclick=function(){by(-1)}; $('#next').onclick=function(){by(1)};
+    sc.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();by(1)} if(e.key==='ArrowLeft'){e.preventDefault();by(-1)} });
+  })();
+
+  /* ---------- objectives ---------- */
+  (function(){
+    var O=[
+      ['Reach','270–300','children aged 5–12 in 10 underserved schools by May 6, 2027 (Volume 1: 240).','Attendance sheets at every workshop, the poster challenge and each mentoring session, by school, age group and gender.','var(--blue)'],
+      ['Knowledge','80%+','can clearly explain what engineering and technology are (baseline about 60%).','Identical pre/post questions: drawings and show-of-hands for ages 5–8, an 8-question quiz for ages 9–12.','var(--copper)'],
+      ['Skills','80%+','can identify and analyze a real problem before proposing a solution (baseline about 30%).','Pre/post activities and facilitator rubrics.','var(--teal)'],
+      ['Mindset','60%+','say they would like to become an engineer (baseline about 30%).','A short pre/post survey.','var(--violet)'],
+      ['Design and measurement','70%+','finish a Helping Hands design with all six steps; 70%+ of ages 9–12 take a sensor reading, record it and set an alert threshold.','A design sheet, facilitator checklist and a measurement task (record five readings, set a threshold) by May 6, 2027.','var(--pink)'],
+      ['Competition and mentoring','20–25 teams','present at the Poster Challenge on May 23, 2027; the top 5 are mentored June to October 2027.','Judges score research depth, innovation, clarity and use of the design process. Mentoring uses attendance logs and skills checks.','#c99a12'],
+      ['Partnerships','10 schools','sign agreements by March 11, 2027; train 20+ teachers by May 2027; formalize the collaboration with ICE Alex.','A log of signed agreements, teacher training attendance and a short teacher survey.','var(--blue)'],
+      ['Sustainability','2 guides','an updated Arabic Teacher\'s Handbook and a Helping Hands guide, published as open access by October 2027.','Published online in Arabic for any teacher to use.','var(--leaf)']
+    ];
+    var g=$('#ogrid');
+    O.forEach(function(o,i){
+      var b=el('button','obj reveal'); b.type='button'; b.style.setProperty('--c',o[4]); b.setAttribute('aria-expanded','false');
+      b.innerHTML='<span class="k">Objective '+(i+1)+' · '+o[0]+'</span><span class="t">'+o[1]+'</span><span class="d">'+o[2]+'</span><span class="more"><b>How we measure:</b> '+o[3]+'</span><span class="hint">Tap to see how we measure</span>';
+      b.onclick=function(){var x=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!x);$('.hint',b).textContent=x?'Tap to see how we measure':'Tap to close'};
+      g.appendChild(b); if(io) io.observe(b); else b.classList.add('in');
+    });
+  })();
+
+  /* ---------- evaluation tabs ---------- */
+  (function(){
+    var E=[
+      ['Reach','var(--blue)','Attendance sheets at every workshop, the poster challenge and each mentoring session, recorded by school, age group and gender (Objective 1).'],
+      ['Learning and mindset','var(--copper)','Students answer the same short questions before Workshop 1 and after Helping Hands Lab. Ages 5–8 respond through drawings and show-of-hands prompts; ages 9–12 take an 8-question quiz and a short survey. Questions cover what engineering and technology are, spotting a real problem and its cause before designing, and interest in becoming an engineer. Results are compared with Volume 1 baselines (about 60%, 30% and 30%) against targets of 80%, 80% and 60%.'],
+      ['Design and measurement','var(--teal)','A design sheet and facilitator checklist record whether each team completed all six Engineering Design Process steps. Ages 9–12 also complete a measurement task: record five readings and set an alert threshold. Facilitators check the readings and whether the alert works as intended. Observation rubrics capture teamwork and curiosity.'],
+      ['Competition and mentoring','var(--violet)','Judges score posters on research depth, innovation, clarity and use of the design process. Mentoring is tracked with attendance logs, start and end skills checks, and prototype progress notes.'],
+      ['Partners and teachers','var(--pink)','A log of signed school agreements, teacher training attendance, and a short teacher survey on the activity guides.'],
+      ['Facilitators','#c99a12','Facilitators take a readiness check after training and complete a feedback form after each school, followed by a 15-minute debrief within 48 hours. A larger debrief follows the poster challenge and the final showcase. Schools below target receive a follow-up session.'],
+      ['Reporting','var(--leaf)','Data is analyzed in October 2027 and included in the Final Report, due before November 1, 2027.']
+    ];
+    var tabs=$('#etabs'), panel=$('#epanel');
+    function show(i){
+      $$('.etab',tabs).forEach(function(b,j){b.setAttribute('aria-selected',j===i)});
+      panel.style.setProperty('--c',E[i][1]);
+      panel.innerHTML='<h3>'+E[i][0]+'</h3><p>'+E[i][2]+'</p>';
+    }
+    E.forEach(function(e,i){var b=el('button','etab',e[0]);b.type='button';b.setAttribute('role','tab');b.onclick=function(){show(i)};tabs.appendChild(b)});
+    show(0);
+  })();
+
+  /* ---------- gallery ---------- */
+  (function(){
+    var S=[
+      ['Workshop in a school','Engineering and problem-solving','#1b6ca8','#12b5a2',['people','board']],
+      ['Scratch with the little ones','Ages 5–8','#7a5cf0','#ec5b8c',['block','star']],
+      ['Message passing','Ages 9–12','#12b5a2','#1b6ca8',['chip','people']],
+      ['Helping Hands Lab','Sense, Measure, Help','#c9622f','#f6b93b',['sensor','led','buzzer']],
+      ['Poster Challenge','SIGHT Day 2027 at E-JUST','#ec5b8c','#c9622f',['board','trophy']],
+      ['Mentoring and showcase','Prototypes and presentations','#0f4c81','#7a5cf0',['gear','ruler','star']]
+    ];
+    var g=$('#gg'), pick=$('#pick'), target=null;
+    S.forEach(function(s,i){
+      var b=el('button','slotpic reveal'); b.type='button'; b.style.setProperty('--c',s[2]);
+      var icons=s[4].map(function(n,k){
+        var x=[60,150,240][k]*1+ (s[4].length===2?35:0), y=[90,60,100][k], sz=[90,70,60][k];
+        return '<svg x="'+x+'" y="'+y+'" width="'+sz+'" height="'+sz+'" style="color:#fff;opacity:'+(k?0.85:1)+'"><use href="#i-'+n+'"/></svg>';
+      }).join('');
+      b.innerHTML='<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gr'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+s[2]+'"/><stop offset="1" stop-color="'+s[3]+'"/></linearGradient></defs><rect width="320" height="240" fill="url(#gr'+i+')"/><circle cx="270" cy="30" r="46" fill="#fff" opacity=".14"/><circle cx="30" cy="210" r="60" fill="#fff" opacity=".12"/>'+icons+'</svg><div class="cap">'+s[0]+'<small>'+s[1]+' · tap to add a photo</small></div>';
+      b.onclick=function(){target=b;pick.value='';pick.click()};
+      g.appendChild(b); if(io) io.observe(b); else b.classList.add('in');
+    });
+    pick.onchange=function(){
+      var f=pick.files&&pick.files[0]; if(!f||!target) return;
+      var r=new FileReader();
+      r.onload=function(){
+        var old=$('img',target); if(old) old.remove();
+        var im=el('img'); im.src=r.result; im.alt='Photo added by you'; target.insertBefore(im,target.firstChild);
+        var sv=$('svg',target); if(sv) sv.style.display='none';
+      };
+      r.readAsDataURL(f);
+    };
+  })();
+})();
+</script>
+</body>
+</html>
